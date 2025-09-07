@@ -1,0 +1,211 @@
+:root {
+  --primary: #3a7afe;
+  --gradient: linear-gradient(90deg, #3a7afe 0%, #40c9ff 100%);
+  --accent: #f3f3fb;
+  --border: #e0e7ff;
+  --radius: 14px;
+  --shadow: 0 2px 16px rgba(60,80,170,0.10);
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  background: var(--accent);
+  margin: 0;
+  padding: 0;
+}
+
+.app-container {
+  max-width: 960px;
+  margin: 2em auto;
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5em 2em 3em 2em;
+  min-height: 90vh;
+}
+
+.header-title {
+  text-align: center;
+  font-weight: 800;
+  font-size: 2.4em;
+  background: var(--gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  margin-bottom: 1em;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.5em;
+  justify-content: center;
+  margin-bottom: 2em;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 0.9em 1em;
+  border: none;
+  border-radius: var(--radius);
+  background: #f7f9ff;
+  font-weight: 600;
+  font-size: 1.09em;
+  color: #3a7afe;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  box-shadow: 0 1px 6px rgba(42,85,200,0.04);
+}
+
+.tab-btn.active {
+  background: var(--gradient);
+  color: #fff;
+}
+
+.form-upload {
+  background: #f8faff;
+  border-radius: var(--radius);
+  padding: 2em;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 2em;
+}
+
+input[type="file"] {
+  font-size: 1em;
+  margin-bottom: 1em;
+}
+
+.upload-btn {
+  background: var(--gradient);
+  border: none;
+  color: #fff;
+  padding: 0.6em 1.4em;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  font-size: 1.05em;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+.upload-btn:disabled {
+  filter: grayscale(0.4);
+  cursor: not-allowed;
+}
+
+.error-msg {
+  color: #ff5252;
+  font-weight: 500;
+  margin-top: 1em;
+}
+
+.analysis-card {
+  border-radius: var(--radius);
+  padding: 1.6em 1.4em;
+  background: linear-gradient(94deg, #f5f8ff 90%, #ecf3ff 100%);
+  box-shadow: var(--shadow);
+  margin-top: 2em;
+}
+
+.analysis-card h3, .analysis-card h4 {
+  color: #3a7afe;
+  margin-top: 0.7em;
+  margin-bottom: 0.7em;
+  font-weight: 700;
+}
+
+.analysis-card ul {
+  padding-left: 1.2em;
+}
+
+hr {
+  border: none;
+  border-bottom: 1px solid var(--border);
+  margin: 1em 0;
+}
+
+.table-history {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 2em;
+  background: #f7f9ff;
+}
+.table-history th, .table-history td {
+  border-bottom: 1px solid var(--border);
+  padding: 1.1em 0.9em;
+  text-align: left;
+}
+.table-history th {
+  background: #f2f7ff;
+  font-weight: bold;
+  color: #3a7afe;
+}
+.table-history tr:last-child td {
+  border-bottom: none;
+}
+
+.details-btn {
+  background: var(--gradient);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  padding: 0.4em 1em;
+  cursor: pointer;
+  font-weight: 500;
+  transition: filter 0.2s;
+}
+.details-btn:disabled {
+  filter: grayscale(0.4);
+  cursor: not-allowed;
+}
+
+.resume-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(50, 80, 150, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.resume-modal-content {
+  background: #fff;
+  border-radius: var(--radius);
+  min-width: 340px;
+  max-width: 640px;
+  padding: 2.2em 2em 1.2em 2em;
+  box-shadow: 0 8px 48px 0 rgba(25,42,100,0.07);
+  position: relative;
+  animation: modalPop 0.25s ease;
+}
+@keyframes modalPop {
+  from { transform: translateY(40px) scale(0.92); opacity: 0;}
+  to { transform: translateY(0) scale(1); opacity: 1;}
+}
+
+
+.modal-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: #f7faff;
+  color: #3a7afe;
+  border: none;
+  font-size: 1.1em;
+  padding: 0.12em 0.7em;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+@media (max-width:600px) {
+  .app-container {
+    padding: 1em 0.4em;
+    min-width: 90vw;
+  }
+  .resume-modal-content {
+    min-width: 0;
+    max-width: 99vw;
+    padding: 0.8em 0.5em;
+  }
+}
